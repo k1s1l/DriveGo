@@ -1,6 +1,7 @@
 // DriveGo static site generator: node src/build.js  ->  dist/
 const fs = require('fs'), path = require('path');
 const DIST = path.join(__dirname, '..', 'docs');
+const VER = require('crypto').createHash('md5').update(fs.readFileSync(path.join(__dirname,'style.css'))).update(fs.readFileSync(path.join(__dirname,'main.js'))).digest('hex').slice(0,8);
 const SITE = 'https://drivego.com.ua';
 const PHONE = { tel: '+380668899792', view: '+38 (066) 889-97-92' };
 const PHONE_RENT = { tel: '+380668899792', view: '+38 (066) 88-99-792' };
@@ -133,7 +134,7 @@ function head(P, p) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="${P}assets/img/favicon-64.png"><link rel="apple-touch-icon" href="${P}assets/img/apple-touch-icon.png">
 <link rel="preload" href="${P}assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${P}assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${P}assets/css/fonts.css"><link rel="stylesheet" href="${P}assets/css/style.css">
+<link rel="stylesheet" href="${P}assets/css/fonts.css"><link rel="stylesheet" href="${P}assets/css/style.css?v=${VER}">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify(p.ld)}</script></head>`;
 }
@@ -145,7 +146,7 @@ ${header(P, p, p.cta)}
 <main id="main">${p.body(P)}</main>
 ${footer(P, p.footer)}
 ${modal(P, p.modal)}${p.extra ? p.extra(P) : ''}
-<script src="${P}assets/js/main.js" defer></script></body></html>`;
+<script src="${P}assets/js/main.js?v=${VER}" defer></script></body></html>`;
   const out = path.join(DIST, p.url, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, html);
   return p.url;
