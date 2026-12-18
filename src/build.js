@@ -6,6 +6,7 @@ const PHONE = { tel: '+380668899792', view: '+38 (066) 889-97-92' };
 const PHONE_RENT = { tel: '+380668899792', view: '+38 (066) 88-99-792' };
 const PHONE_STO = { tel: '+380687926615', view: '(068) 792-66-15' };
 const TG = 'https://t.me/DriveGo_zp', WA = 'https://wa.me/+380676128505';
+const ROUTE = a => `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent(a + ', Запоріжжя')}`;
 const MAPS = 'https://maps.app.goo.gl/GHa29Fp6hmWR9HpKA';
 
 /* ------------------------------------------------------------ icons */
@@ -101,7 +102,7 @@ function footer(P, f) {
   const meta = [];
   if (f.hours) meta.push(`<span>${ic('clock')}<span style="white-space:pre-line">${f.hours}</span></span>`);
   if (f.hours2) meta.push(`<span>${ic('clock')}${f.hours2}</span>`);
-  if (f.addr) meta.push(`<span>${ic('pin')}${f.maps ? `<a href="${MAPS}" target="_blank" rel="noopener">${f.addr}</a>` : f.addr}</span>`);
+  if (f.addr) meta.push(`<span>${ic('pin')}${f.maps ? `<a href="${MAPS}" target="_blank" rel="noopener">${f.addr}</a>` : f.route ? `<a href="${ROUTE(f.route)}" target="_blank" rel="noopener" title="Прокласти маршрут">${f.addr} — маршрут</a>` : f.addr}</span>`);
   return `<footer class="ftr"><div class="bgf" aria-hidden="true">${img(P, 'bg-road', '', { sizes: '100vw' })}</div><div class="dash dim" aria-hidden="true"></div>
 <div class="wrap">${f.title ? `<p class="big">${f.title}</p>` : '<div style="height:56px"></div>'}
 <div class="cols"><div><a class="logo" href="${P || './'}"><img src="${P}assets/img/logo-white.png" width="750" height="221" alt="DriveGo" loading="lazy"></a></div>
@@ -189,7 +190,7 @@ pages.push({
   desc: 'Вантажні перевезення у Запоріжжі: власний вантажний транспорт, середня ціна в межах міста — 550 грн. Квартирний та офісний переїзд, вантажне таксі, вантажники.',
   ld: ld({ '@type': 'Service', name: 'Вантажні перевезення у Запоріжжі', provider: { '@type': 'LocalBusiness', name: 'DriveGo' }, areaServed: 'Запоріжжя', offers: { '@type': 'Offer', priceCurrency: 'UAH', price: '550', description: '550 грн / година у Запоріжжі' } }),
   modal: { email: false, desc: 'Залиште свої контактні дані і наш оператор зв’яжеться з Вами.' },
-  footer: { title: '', phone: PHONE, hours2: 'Пн - Нд: 09.00 - 19.00', addr: 'вул. Червоногвардійська 40/225' },
+  footer: { title: '', phone: PHONE, hours2: 'Пн - Нд: 09.00 - 19.00', addr: 'вул. Червоногвардійська 40/225', route: 'вул. Червоногвардійська 40/225' },
   body: P => `
 <section class="hero"><div class="bg" aria-hidden="true">${img(P, 'bg-movers', '', { prio: true })}</div><div class="wrap"><div class="inner">
   <span class="kicker rv">Власний вантажний транспорт</span>
@@ -234,7 +235,8 @@ pages.push({
 <section class="sec big-cta"><div class="bg" aria-hidden="true">${img(P, 'bg-road', '')}</div><div class="wrap"><div class="cta-in">
   <h2 class="rv">Замовити вантажні перевезення у Запоріжжі</h2>
   <a class="call rv" href="tel:${PHONE.tel}" style="--d:.1s"><span class="ico">${ic('phone')}</span><span style="font:500 clamp(24px,3.4vw,40px) var(--f-display)">${PHONE.view}</span></a>
-  <button class="btn rv" style="--d:.2s" type="button" data-modal data-subject="Замовити перевезення">Замовити перевезення${ic('arrow')}</button></div></div></section>`
+  <button class="btn rv" style="--d:.2s" type="button" data-modal data-subject="Замовити перевезення">Замовити перевезення${ic('arrow')}</button>
+  <a class="link-arrow rv" style="--d:.25s" href="${ROUTE('вул. Червоногвардійська 40/225')}" target="_blank" rel="noopener">вул. Червоногвардійська 40/225 — прокласти маршрут ${ic('arrow')}</a></div></div></section>`
 });
 
 /* RENT */
@@ -247,7 +249,7 @@ pages.push({
   desc: 'DriveGo — сів, завів, поїхав! Оренда авто у Запоріжжі: Шевроле Лачетті, Шевроле Авео, Део Ланос. Зручне оформлення, прозорі ціни, надійні авто.',
   ld: ld({ '@type': 'ItemList', name: 'Авто в оренду', itemListElement: CARS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/' + carUrl(c), name: carTitle(c) })) }),
   modal: { email: true, key: true, desc: 'Залиште свої контактні дані і наш оператор зв’яжеться з Вами.' },
-  footer: { title: 'Оренда авто у Запоріжжі', phone: PHONE, hours2: 'Цілодобово', msgr: true },
+  footer: { title: 'Оренда авто у Запоріжжі', phone: PHONE, hours2: 'Цілодобово', addr: 'вул. Вишнева, 42', route: 'вул. Вишнева 42', msgr: true },
   body: P => `
 <section class="hero"><div class="bg" aria-hidden="true">${img(P, 'bg-rent', '', { prio: true })}</div><div class="wrap"><div class="inner">
   <span class="kicker rv">Оренда авто на ваш смак у м. Запоріжжя</span>
@@ -285,7 +287,7 @@ for (const c of CARS) {
     desc: `${t}: ${c.from ? 'від ' : ''}${money(c.price)} грн / тиждень. Бензин, механічна коробка, до 5 осіб. Свіжі авто з Польщі, розмитнені. Запоріжжя, вул. Вишнева, 42.`,
     ld: ld({ '@type': 'Product', name: t, image: c.imgs.map(i => `${SITE}/assets/img/${i}-900.webp`), brand: { '@type': 'Brand', name: c.name.split(' ')[0] }, offers: { '@type': 'Offer', priceCurrency: 'UAH', price: String(c.price), availability: 'https://schema.org/InStock', description: 'Оренда, грн / тиждень' } }),
     modal: { email: true, key: true, desc: 'Залиште свої контактні дані і наш оператор зв’яжеться з Вами.' },
-    footer: { title: 'Оренда авто у Запоріжжі', phone: PHONE, hours2: 'Цілодобово', msgr: true },
+    footer: { title: 'Оренда авто у Запоріжжі', phone: PHONE, hours2: 'Цілодобово', addr: 'вул. Вишнева, 42', route: 'вул. Вишнева 42', msgr: true },
     body: P => `
 <section class="car-top"><div class="wrap">
   <nav class="crumbs" aria-label="Навігація"><span><a href="${P || './'}">Головна</a></span><span><a href="${P}rentcar/">Оренда авто</a></span><span aria-current="page">${t}</span></nav>
@@ -295,7 +297,7 @@ for (const c of CARS) {
     <div class="car-info rv" style="--d:.1s"><h1>${c.name}</h1>${c.variant ? `<span class="variant">${c.variant}</span>` : ''}
       <div class="price-tag"><span>Ціна:</span>${c.from ? '<span>від</span>' : ''}<b>${money(c.price)}</b><span>грн / тиждень</span></div>
       ${cond}
-      <div class="note"><p>Пропонуємо свіжі авто в оренду. Авто привезені з Польщі, та розмитнені.</p><p><b>Наша адреса:</b> м. Запоріжжя, вул.Вишнева, 42 (р-н центрального РАГСу)</p></div>
+      <div class="note"><p>Пропонуємо свіжі авто в оренду. Авто привезені з Польщі, та розмитнені.</p><p><b>Наша адреса:</b> <a href="${ROUTE('вул. Вишнева 42')}" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">м. Запоріжжя, вул.Вишнева, 42</a> (р-н центрального РАГСу)</p><a class="link-arrow" href="${ROUTE('вул. Вишнева 42')}" target="_blank" rel="noopener">Прокласти маршрут ${ic('arrow')}</a></div>
       <div class="specs"><div class="spec">${ic('fuel')}<small>Тип палива</small><b>Бензин</b></div><div class="spec">${ic('gear')}<small>Коробка передач</small><b>Механічна</b></div><div class="spec">${ic('seat')}<small>Посадкові місця</small><b>До 5 осіб</b></div></div>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px"><button class="btn" type="button" data-modal data-subject="Бронювання: ${t}">Забронювати${ic('arrow')}</button><a class="btn ghost" href="tel:${PHONE_RENT.tel}">${ic('phone')}${PHONE_RENT.view}</a></div>
       <div class="ask"><h3>Бажаєте дізнатись деталі умов аренди авто?</h3><p style="color:var(--muted-d)">Напишіть нам у месенджер</p>${tgwa()}</div>
@@ -340,11 +342,11 @@ pages.push({
   desc: 'Багатопрофільний автосервіс у Запоріжжі, вул. Вишнева 42: діагностика, ремонт двигуна, КПП, ходової, ГБО, шиномонтаж, покраска. Гарантія на всі роботи. Консультація та запис: ' + PHONE_STO.view,
   ld: { '@context': 'https://schema.org', '@type': 'AutoRepair', name: 'DriveGo СТО', url: SITE + '/sto/', telephone: PHONE_STO.tel, address: { '@type': 'PostalAddress', streetAddress: 'вул. Вишнева, 42', addressLocality: 'Запоріжжя', addressCountry: 'UA' }, image: SITE + '/assets/img/slide-engine-1415.webp', hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Наші послуги', itemListElement: STO.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s[0] } })) } },
   modal: { email: false, desc: 'Залиште свої контактні дані і наш менеджер зв’яжеться з Вами.' },
-  footer: { title: '', phone: PHONE, hours: 'Пн – Сб\nз 8:00 – до 18:00, запис (цілодобово)', addr: 'вул. Вишнева 42' },
+  footer: { title: '', phone: PHONE, hours: 'Пн – Сб\nз 8:00 – до 18:00, запис (цілодобово)', addr: 'вул. Вишнева 42', route: 'вул. Вишнева 42' },
   body: P => `
 <section class="hero sto-hero"><div class="wrap"><div class="grid">
-  <div><span class="kicker rv">Багатопрофільний автосервіс м.Запоріжжя</span><h1 class="rv" style="--d:.1s;margin-top:20px">СТО</h1><p class="addr rv" style="--d:.15s">Вишнева 42</p><p class="sub rv" style="--d:.2s">Багатопрофільний автосервіс м.Запоріжжя</p>
-  <div class="row rv" style="--d:.3s;display:flex;flex-wrap:wrap;gap:20px;align-items:center"><div class="call"><span class="ico">${ic('phone')}</span><div><small>Консультація та запис:</small><a href="tel:${PHONE_STO.tel}">${PHONE_STO.view}</a></div></div><button class="btn" type="button" data-modal data-subject="">Замовити дзвінок${ic('arrow')}</button></div></div>
+  <div><span class="kicker rv">Багатопрофільний автосервіс м.Запоріжжя</span><h1 class="rv" style="--d:.1s;margin-top:20px">СТО</h1><p class="addr rv" style="--d:.15s"><a href="${ROUTE('вул. Вишнева 42')}" target="_blank" rel="noopener" title="Прокласти маршрут">Вишнева 42 ↗</a></p><p class="sub rv" style="--d:.2s">Багатопрофільний автосервіс м.Запоріжжя</p>
+  <div class="row rv" style="--d:.3s;display:flex;flex-wrap:wrap;gap:20px;align-items:center"><div class="call"><span class="ico">${ic('phone')}</span><div><small>Консультація та запис:</small><a href="tel:${PHONE_STO.tel}">${PHONE_STO.view}</a></div></div><button class="btn" type="button" data-modal data-subject="">Замовити дзвінок${ic('arrow')}</button><a class="btn ghost" href="${ROUTE('вул. Вишнева 42')}" target="_blank" rel="noopener">${ic('pin')}Маршрут</a></div></div>
   <div class="slider rv" style="--d:.2s" role="region" aria-roledescription="слайдер" aria-label="Послуги СТО"><div class="s on">${img(P, 'slide-engine', 'Моторний ремонт, діагностика', { prio: true, sizes: '(max-width:900px) 100vw, 55vw' })}</div><div class="s">${img(P, 'slide-chassis', 'Ремонт ходової частини, діагностика', { sizes: '(max-width:900px) 100vw, 55vw' })}</div>
   <div class="dots"><button type="button" class="on" aria-label="Слайд 1"></button><button type="button" aria-label="Слайд 2"></button></div></div>
 </div></div><div class="dash dim" aria-hidden="true"></div></section>
