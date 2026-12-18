@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://drivego.com.ua/sitemap.xml
