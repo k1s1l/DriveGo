@@ -126,7 +126,13 @@ svg:not([width]){aspect-ratio:1;height:auto}
 
 /* ---------- home ---------- */
 .home-hero{min-height:100svh;display:flex;flex-direction:column}
-.home-hero .top{display:grid;grid-template-columns:1.5fr minmax(320px,.8fr);gap:40px;align-items:end;padding:clamp(40px,6vw,88px) 0 clamp(32px,4vw,56px)}
+.home-hero .top{padding:clamp(40px,6vw,88px) 0 clamp(20px,3vw,32px)}
+.hero-contacts{display:flex;flex-wrap:wrap;align-items:center;gap:20px clamp(28px,5vw,72px);padding:26px 0 clamp(28px,3.5vw,44px);margin-bottom:6px;border-top:1px solid var(--line-d)}
+.hero-contacts .hc{display:grid;gap:4px;padding-left:clamp(20px,4vw,56px);border-left:1px solid var(--line-d)}
+.hero-contacts small{font-size:13px;color:var(--muted-d);letter-spacing:.02em}
+.hero-contacts .hc span,.hero-contacts .hc a{font-weight:500;font-size:17px}
+.hero-contacts .hc a:hover{color:var(--mint)}
+@media (max-width:760px){.hero-contacts .hc{padding-left:0;border-left:0}}
 .home-hero h1{font-size:clamp(28px,5.4vw,78px);text-wrap:balance}
 .home-hero h1 span{color:var(--mint)}
 .contact-card .call a{font-size:clamp(19px,2vw,26px);white-space:nowrap}

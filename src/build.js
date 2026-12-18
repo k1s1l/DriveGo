@@ -167,8 +167,10 @@ pages.push({
   body: P => `
 <section class="hero home-hero" data-hero><div class="wrap">
   <div class="top"><h1 ${rv(0)}>Багатопрофільна компанія <span>у Запоріжжі</span></h1>
-  <div class="contact-card rv" style="--d:.15s"><div class="call"><span class="ico">${ic('phone')}</span><div><small>Телефон</small><a href="tel:${PHONE.tel}">${PHONE.view}</a></div></div>
-  <div class="meta"><span>${ic('clock')}<span class="hours">Пн – Сб з 8:00 – до 18:00, цілодобово</span></span><a href="${MAPS}" target="_blank" rel="noopener"><span>${ic('pin')}м. Запоріжжя</span></a></div></div></div>
+  </div>
+  <div class="hero-contacts rv" style="--d:.15s"><div class="call"><span class="ico">${ic('phone')}</span><div><small>Телефон</small><a href="tel:${PHONE.tel}">${PHONE.view}</a></div></div>
+  <div class="hc"><small>Графік</small><span>Пн – Сб з 8:00 – до 18:00, цілодобово</span></div>
+  <div class="hc"><small>Локація</small><a href="${MAPS}" target="_blank" rel="noopener">м. Запоріжжя ↗</a></div></div>
   <div class="panels rv" style="--d:.25s">
     <a class="panel" href="${P}trucking/"><span class="num">01<b>${ic('arrow')}</b></span>${img(P, 'movers', 'Вантажні перевезення — вантажники та авто', { sizes: '(max-width:900px) 100vw, 45vw', prio: true })}<h2>Вантажні перевезення</h2></a>
     <a class="panel" href="${P}rentcar/"><span class="num">02<b>${ic('arrow')}</b></span>${img(P, 'aveo-red-4', 'Оренда авто — Шевроле Авео', { sizes: '(max-width:900px) 100vw, 45vw', prio: true })}<h2>Оренда авто</h2></a>
