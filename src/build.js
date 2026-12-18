@@ -1,6 +1,6 @@
 // DriveGo static site generator: node src/build.js  ->  dist/
 const fs = require('fs'), path = require('path');
-const DIST = path.join(__dirname, '..', 'dist');
+const DIST = path.join(__dirname, '..', 'docs');
 const SITE = 'https://drivego.com.ua';
 const PHONE = { tel: '+380668899792', view: '+38 (066) 889-97-92' };
 const PHONE_RENT = { tel: '+380668899792', view: '+38 (066) 88-99-792' };
